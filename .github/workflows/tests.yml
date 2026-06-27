@@ -1,0 +1,21 @@
+name: testy
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalacja zależności
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r wymagania.txt pytest
+      - name: Testy regresyjne
+        run: python -m pytest -v

@@ -1,0 +1,52 @@
+name: build-exe
+
+on:
+  push:
+    tags: ["v*"]          # build paczki przy tagu wersji, np. v1.0.0
+  workflow_dispatch: {}    # albo ręcznie z zakładki Actions
+
+permissions:
+  contents: write          # wymagane, by krok release mógł utworzyć GitHub Release
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalacja zależności
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r wymagania-dev.txt
+
+      - name: Testy regresyjne (bramka jakości przed buildem)
+        run: python -m pytest -q
+
+      - name: Budowa .exe (PyInstaller, --onedir)
+        run: python -m PyInstaller --clean --noconfirm qsalt.spec
+
+      - name: Smoke-test spakowanego .exe
+        run: |
+          .\dist\Q-Salt\Q-Salt.exe --selftest
+          if ($LASTEXITCODE -ne 0) { throw "selftest exe FAIL ($LASTEXITCODE)" }
+        shell: pwsh
+
+      - name: Publikacja artefaktu (folder aplikacji)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Q-Salt-win64
+          path: dist/Q-Salt/**
+
+      - name: ZIP do release (tylko przy tagu)
+        if: startsWith(github.ref, 'refs/tags/')
+        run: Compress-Archive -Path dist\Q-Salt\* -DestinationPath Q-Salt-win64.zip
+        shell: pwsh
+
+      - name: Dołącz ZIP do GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Q-Salt-win64.zip

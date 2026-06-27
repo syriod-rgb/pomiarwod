@@ -1,0 +1,28 @@
+# Zasób wersji dla Q-Salt.exe (format PyInstaller VSVersionInfo)
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1, 0, 0, 0),
+    prodvers=(1, 0, 0, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo([
+      StringTable(
+        '041504b0',
+        [StringStruct('CompanyName', 'Fundacja forScience'),
+         StringStruct('FileDescription', 'Q-Salt — metoda solna (wyznaczanie przeplywu Q)'),
+         StringStruct('FileVersion', '1.0.0.0'),
+         StringStruct('InternalName', 'Q-Salt'),
+         StringStruct('LegalCopyright', 'Fundacja forScience'),
+         StringStruct('OriginalFilename', 'Q-Salt.exe'),
+         StringStruct('ProductName', 'Q-Salt — metoda solna'),
+         StringStruct('ProductVersion', '1.0.0.0')])
+    ]),
+    VarFileInfo([VarStruct('Translation', [1045, 1200])])
+  ]
+)

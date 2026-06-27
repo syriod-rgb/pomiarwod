@@ -1,0 +1,7 @@
+# Zależności wersji webowej (Streamlit Community Cloud używa tego pliku).
+streamlit
+numpy
+pandas
+openpyxl
+xlrd>=2.0.1
+matplotlib

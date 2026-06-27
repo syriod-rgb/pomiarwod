@@ -1,0 +1,5 @@
+# Zależności deweloperskie (testy + budowanie .exe). Wymagania runtime: wymagania.txt
+-r wymagania.txt
+pytest
+pyinstaller
+pillow

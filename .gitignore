@@ -1,0 +1,15 @@
+# artefakty budowania PyInstaller
+build/
+dist/
+*.spec.bak
+_build.log
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# paczki wynikowe
+Q-Salt-*-win64.zip
+Output/
+*-setup.exe
