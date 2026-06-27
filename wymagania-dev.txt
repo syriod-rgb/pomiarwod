@@ -2,4 +2,3 @@
 -r wymagania.txt
 pytest
 pyinstaller
-pillow

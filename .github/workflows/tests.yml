@@ -2,6 +2,7 @@ name: testy
 
 on:
   push:
+    tags-ignore: ['v*']   # przy tagu testy odpala build-exe.yml — nie dublujmy
   pull_request:
   workflow_dispatch:
 

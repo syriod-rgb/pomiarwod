@@ -30,8 +30,10 @@ jobs:
 
       - name: Smoke-test spakowanego .exe
         run: |
-          .\dist\Q-Salt\Q-Salt.exe --selftest
-          if ($LASTEXITCODE -ne 0) { throw "selftest exe FAIL ($LASTEXITCODE)" }
+          # EXE jest okienkowy (console=False) -> trzeba poczekac na proces i odczytac
+          # PRAWDZIWY kod wyjscia selftestu (bezposrednie wywolanie wraca natychmiast).
+          $p = Start-Process -FilePath .\dist\Q-Salt\Q-Salt.exe -ArgumentList '--selftest' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "selftest exe FAIL ($($p.ExitCode))" }
         shell: pwsh
 
       - name: Publikacja artefaktu (folder aplikacji)

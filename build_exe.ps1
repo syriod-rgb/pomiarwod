@@ -5,7 +5,7 @@ Set-Location $PSScriptRoot
 
 $version = "1.0.0"
 Write-Host "==> Instaluję narzędzia budowania (pyinstaller)..." -ForegroundColor Cyan
-python -m pip install --quiet pyinstaller -r wymagania.txt
+python -m pip install --quiet -r wymagania-dev.txt   # to samo srodowisko co CI
 
 Write-Host "==> Buduję aplikację (PyInstaller, tryb --onedir)..." -ForegroundColor Cyan
 python -m PyInstaller --clean --noconfirm qsalt.spec
